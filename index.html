@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Pack | Python Scripts for Creators</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Premium Minimalist Palette */
+        :root {
+            --bege-fundo: #ebe6ce; 
+            --verde-salvia-claro: #E3E9E0; 
+            --verde-salvia-escuro: #8BA88E; 
+            --texto-principal: #2B2C27; 
+            --texto-secundario: #686963; 
+            --branco-puro: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bege-fundo);
+            color: var(--texto-principal);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.5px;
+        }
+
+        .hero {
+            padding: 5rem 0 4rem;
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .tag {
+            background-color: var(--verde-salvia-claro);
+            color: var(--texto-principal);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.2rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--texto-secundario);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .cta-button {
+            background-color: var(--texto-principal);
+            color: var(--bege-fundo);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.2s ease;
+            display: inline-block;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            background-color: #1a1a17;
+        }
+
+        /* 3 Blocks Layout */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .card {
+            background-color: var(--branco-puro);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--verde-salvia-escuro);
+        }
+
+        .card-icon {
+            background-color: var(--verde-salvia-claro);
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-principal);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--texto-principal);
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--texto-secundario);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .agent-list {
+            list-style: none;
+            margin-top: auto;
+            border-top: 1px solid var(--verde-salvia-claro);
+            padding-top: 1rem;
+        }
+
+        .agent-list li {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--texto-principal);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .agent-list li::before {
+            content: '→';
+            color: var(--verde-salvia-escuro);
+            margin-right: 8px;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background-color: var(--verde-salvia-claro);
+            border-radius: 24px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .price-value {
+            font-size: 4rem;
+            font-weight: 700;
+            letter-spacing: -2px;
+            color: var(--texto-principal);
+            margin: 1rem 0;
+        }
+
+        .price-value span {
+            font-size: 1.5rem;
+            vertical-align: super;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 0 4rem;
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .price-value { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">AutoScripts™</div>
+            <a href="https://pythonagents.gumroad.com/l/kxjkfh" style="color: var(--texto-principal); text-decoration: none; font-weight: 600; font-size: 0.95rem;">Get Access</a>
+        </header>
+
+        <section class="hero">
+            <div class="tag">Plug & Play Python Scripts</div>
+            <h1>Automate your digital business.</h1>
+            <p>5 ready-to-use AI agents built in Python. Paste your API key, run them on Windows or Linux, and put your content, community, and research on autopilot.</p>
+            <a href="https://pythonagents.gumroad.com/l/kxjkfh" class="cta-button">Download the Pack</a>
+        </section>
+
+        <section class="features">
+            
+            <div class="card">
+                <div class="card-icon">🎬</div>
+                <h3>Content & Curation</h3>
+                <p>Generate viral ideas and automate your web scraping. Build hubs and YouTube channels without spending hours writing or researching.</p>
+                <ul class="agent-list">
+                    <li>1. The Viral Scriptwriter</li>
+                    <li>2. The Content Web Scraper</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💬</div>
+                <h3>Community Manager</h3>
+                <p>Keep your audience engaged 24/7. Connect the AI directly to your chat groups to onboard users and answer FAQs based on your rules.</p>
+                <ul class="agent-list">
+                    <li>3. Discord/Telegram AI Bot</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">⚡</div>
+                <h3>Code & Data Extraction</h3>
+                <p>Speed up your workflow. Review local code automatically and summarize massive PDFs or GitHub repositories into quick 1-page overviews.</p>
+                <ul class="agent-list">
+                    <li>4. Local Code Auditor</li>
+                    <li>5. Massive Data Extractor</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section class="pricing" id="checkout">
+            <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 0.5rem;">The Creator Automation Pack</h2>
+            <p style="color: var(--texto-secundario); font-weight: 500;">All 5 Python Agents. Ready to run.</p>
+            <div class="price-value"><span>$</span>47</div>
+            <p style="color: var(--texto-secundario); margin-bottom: 2rem; font-size: 0.95rem;">Lifetime access to the source code. No monthly fees.</p>
+            <a href="https://pythonagents.gumroad.com/l/kxjkfh" class="cta-button" style="background-color: var(--branco-puro); color: var(--texto-principal); box-shadow: 0 4px 15px rgba(0,0,0,0.05);">Checkout & Download</a>
+        </section>
+
+        <footer>
+            <p>© 2026 PythonAgents. Clean code for creators.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
